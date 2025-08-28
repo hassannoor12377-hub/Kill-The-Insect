@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch The Insect</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      height: 100vh;
+      width: 100%;
+      background-color: pink;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* Screen 1 background blue */
+    #screen1 {
+      background: dodgerblue;
+      color: white;
+    }
+
+    h1, h2 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      background: #333;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .insects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      /* background-color: blueviolet; */
+    }
+
+    .insects button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 100px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      background: #578e4ad6;
+      cursor: pointer;
+    }
+
+    .insects button img {
+      width: 60px;
+      height: 60px;
+      pointer-events: none;
+    }
+
+    .game-container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background: #eef;
+      overflow: hidden;
+    }
+
+    .stats {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      z-index: 10;
+    }
+
+    .stats span {
+      margin-right: 20px;
+    }
+
+    .insect {
+      position: absolute;
+      cursor: pointer;
+      width: 60px;
+      height: 60px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Screen 1 -->
+  <div class="screen active" id="screen1">
+    <h1>Catch The Insect</h1>
+    <button id="startBtn">Play Game</button>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="screen" id="screen2">
+    <h2>What is your favorite insect?</h2>
+    <div class="insects">
+      <button data-insect="fly.png"><img src="./fly_PNG3946.png" alt="fly"> Fly</button>
+      <button data-insect="mosquito.png"><img src="./mosquito_PNG18175.png" alt="mosquito"> Mosquito</button>
+      <button data-insect="spider.png"><img src="./spider_PNG12.png" alt="spider"> Spider</button>
+      <button data-insect="roach.png"><img src="./roach_PNG12163.png" alt="roach"> Roach</button>
+    </div>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="screen" id="screen3">
+    <div class="game-container">
+      <div class="stats">
+        <span id="time">Time: 00:00</span>
+        <span id="score">Score: 0</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+   const screens = document.querySelectorAll(".screen");
+const startBtn = document.getElementById("startBtn");
+const insectBtns = document.querySelectorAll(".insects button");
+const gameContainer = document.querySelector(".game-container");
+const timeEl = document.getElementById("time");
+const scoreEl = document.getElementById("score");
+
+let seconds = 0;
+let selectedInsect = "";
+
+startBtn.addEventListener("click", () => {
+  screens[0].classList.remove("active");
+  screens[1].classList.add("active");
+});
+
+insectBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedInsect = btn.querySelector("img").src;
+    screens[1].classList.remove("active");
+    screens[2].classList.add("active");
+    startGame();
+  });
+});
+
+function startGame() {
+  setInterval(increaseTime, 1000);
+  showSingleInsect(); // sirf 1 insect dikhana
+}
+
+function increaseTime() {
+  let m = Math.floor(seconds / 60);
+  let s = seconds % 60;
+  m = m < 10 ? `0${m}` : m;
+  s = s < 10 ? `0${s}` : s;
+  timeEl.innerText = `Time: ${m}:${s}`;
+  seconds++;
+}
+
+// Score hamesha 0
+scoreEl.innerText = "Score: 0";
+
+function showSingleInsect() {
+  const insect = document.createElement("img");
+  insect.classList.add("insect");
+  insect.src = selectedInsect;
+
+  // Random jagah pe ek dafa show karna
+  const { x, y } = getRandomLocation();
+  insect.style.top = `${y}px`;
+  insect.style.left = `${x}px`;
+
+  gameContainer.appendChild(insect);
+}
+
+function getRandomLocation() {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const x = Math.random() * (width - 100);
+  const y = Math.random() * (height - 100);
+  return { x, y };
+}
+
+
+
+
+// let random = Math.floor(Math.random() * )
+
+// main.appendChild.(img)
+
+// let crea = document.createElement("img")
+
+
+// scoreEl.style.display = "none"
+
+
+// let random = Math.floor(Math.random() *)
+
+// scoreEl.style.display = "none"
+
+// let create = document.createElement = ("img")
+
+// main.appendChild.(img)
+
+
+
+
+
+
+
+  </script>
+</body>
+</html>

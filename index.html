@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Catch The Insect</title>
+</head>
+<body>
+    <div class="main">
+        <h1 class="firsth1">Catch The Insect</h1>
+        <button class="btn1">Play Game</button>
+    </div>
+
+    <div class="main2">
+        <h1 class="sech1">What is your "favorite" insect?</h1>
+
+        <div class="parentbox">
+            <div class="box1">
+                <div class="boxh1">Fly</div>
+                <img src="./fly_PNG3946.png" alt="" class="boximg">
+            </div>
+            <div class="box1">
+                <div class="boxh1">Mosquito</div>
+                <img src="./mosquito_PNG18175.png" alt="" class="boximg">
+            </div>
+            <div class="box1">
+                <div class="boxh1">Spider</div>
+                <img src="./spider_PNG12.png" alt="" class="boximg">
+            </div>
+            <div class="box1">
+                <div class="boxh1">Roach</div>
+                <img src="./roach_PNG12163.png"  class="boximg">
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="main3">
+        <p class="timer">Timer00:00:00</p>
+    </div>
+
+    <script>
+
+let btn1 = document.querySelector(".btn1")
+let main2 = document.querySelector(".main2")
+let main = document.querySelector(".main")
+
+btn1.addEventListener("click",function(){
+   main2.classList.add("main2show")
+   main.classList.add("mainhide")
+})
+
+let source;
+
+let boximg = document.querySelectorAll(".boximg")
+let main3 = document.querySelector(".main3")
+
+boximg.forEach(boximg => {
+    boximg.addEventListener("click",function(){
+main3.classList.add("main3show")
+main2.classList.remove("main2show")
+
+source = boximg.src
+CreateImg()
+
+
+// let x = Math.random() * (main3.clientWidth - 60);  
+//     let y = Math.random() * (main3.clientHeight - 60);
+
+
+//     main3.style.left = x + "px";
+//     main3.style.top = y + "px";
+
+})
+});
+
+
+let timerElement = document.querySelector(".timer");
+
+let seconds = 0;
+
+setInterval(function () {
+  seconds++;
+
+  let hrs = Math.floor(seconds / 3600);
+  let mins = Math.floor((seconds % 3600) / 60);
+  let secs = seconds % 60;
+
+  let formattedTime =
+    (hrs < 10 ? "0" + hrs : hrs) + ":" +
+    (mins < 10 ? "0" + mins : mins) + ":" +
+    (secs < 10 ? "0" + secs : secs);
+
+  timerElement.innerText = formattedTime;
+}, 1000);
+
+
+function CreateImg(){
+    
+let newimg = document.createElement("img")
+newimg.style.width = "100px"
+newimg.style.position = "absolute"
+
+    let x_value = window.innerWidth
+    let y_value = window.innerHeight
+    
+    let left_value = Math.floor(Math.random()* x_value) - 100
+    let top_value = Math.floor(Math.random()* y_value) - 100
+    console.log(left_value);
+
+   let rotate = Math.floor(Math.random() * 360)
+       newimg.style.transform = `rotate(${rotate}deg)`;
+
+
+    // backticks => html ko js mai use krna ka lya 
+    // dollar or brackets => js ko html mai use krna ka lya
+
+    newimg.style.left = `${left_value}px`
+    newimg.style.top = `${top_value}px`
+    
+
+
+newimg.src = source
+    main3.appendChild(newimg);
+    newimg.addEventListener("click",function(){
+        newimg.style.display = "none"
+        Create_Insects()
+    })
+}
+
+function Create_Insects(){
+    setTimeout(()=>{
+
+        CreateImg()
+
+    },1000)
+    setTimeout(()=>{
+
+        CreateImg()
+
+    },1200)
+}
+
+
+    </script>
+</body>
+</html>
